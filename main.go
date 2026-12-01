@@ -3,6 +3,7 @@ package main
 import (
 	"html/template"
 	"net/http"
+	"log"
 	"github.com/gorilla/mux"
 )
 
@@ -35,5 +36,5 @@ func main() {
 	r.HandleFunc("/about", aboutHandler)
 	r.HandleFunc("/hello/{name}", helloHandler)
 
-	http.ListenAndServe(":8080", r)
+	log.Fatal(http.ListenAndServe(":8080", r))
 }
